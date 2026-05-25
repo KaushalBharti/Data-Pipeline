@@ -111,8 +111,32 @@ def main():
     pdf_path = "scripts/scewicne10.pdf" 
     
     topics_to_extract = [
+        "Balancing Chemical Equations",
+        "Types of Chemical Reactions",
         "Chemical Properties of Acids and Bases",
-        "Importance of pH in Everyday Life"
+        "Importance of pH in Everyday Life",
+        "Reactivity Series",
+        "Extraction of Metals from Ores",
+        "Covalent Bonding in Carbon",
+        "Homologous Series and Nomenclature",
+        "Autotrophic and Heterotrophic Nutrition",
+        "Transportation and Excretion in Humans",
+        "Human Nervous System",
+        "Plant Hormones",
+        "Modes of Asexual Reproduction",
+        "Sexual Reproduction in Flowering Plants and Humans",
+        "Mendel's Laws of Inheritance",
+        "Sex Determination",
+        "Image Formation by Spherical Mirrors",
+        "Refraction through Lenses",
+        "Defects of Vision and their Correction",
+        "Dispersion and Scattering of Light",
+        "Ohm's Law and Resistance",
+        "Heating Effect of Electric Current",
+        "Magnetic Field Lines",
+        "Force on a Current-Carrying Conductor",
+        "Ecosystem and Food Chains",
+        "Ozone Depletion and Waste Management"
     ]
 
     if not os.path.exists(pdf_path):

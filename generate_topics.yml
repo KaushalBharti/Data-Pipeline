@@ -1,0 +1,33 @@
+name: Generate AI Topics Data
+
+# Controls when the action will run. 
+on:
+  # Allows you to run this workflow manually from the Actions tab!
+  workflow_dispatch: 
+
+jobs:
+  generate-content:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 📥 Checkout Code
+      uses: actions/checkout@v4
+
+    - name: 🐍 Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: 📦 Install Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install google-generativeai supabase PyPDF2
+
+    - name: 🤖 Run AI Agent Pipeline
+      env:
+        # We store keys securely in GitHub Secrets! Do NOT put raw keys in this file.
+        SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+        SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      run: |
+        python scripts/feed_topics_gemini.py
